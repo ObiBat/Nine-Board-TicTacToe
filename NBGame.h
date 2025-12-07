@@ -37,6 +37,7 @@ public:
         }
     
     void start();
+    void startAPI(); // New API start
     int getType();
     
     
@@ -53,6 +54,10 @@ private:
 
 void NBGame::start() {
     gameBoard.play();
+}
+
+void NBGame::startAPI() {
+    gameBoard.playAPI();
 }
 
 

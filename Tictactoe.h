@@ -18,6 +18,12 @@ is lost or damaged.
 #ifndef Tictactoe_h
 #define Tictactoe_h
 
+#include <vector>
+#include <iostream>
+#include <cstdlib> // for rand()
+
+using namespace std;
+
 const int BOARDSIZE = 3;
 
 struct Coordinate {
@@ -62,7 +68,7 @@ TicTacToe::TicTacToe() {//How to call this function?
 }
 
 vector<int> TicTacToe:: getEmptyPositions() {
-
+    emptyCells.clear(); // Fix: Clear before repopulating
     for (int i = 0; i < 3; i++) {
         for (int j = 0; j < 3; j++) {
             if (board[i][j] == 0)
@@ -93,6 +99,8 @@ bool TicTacToe::check_full() {
 
 void TicTacToe::getaRandomMove(int& x, int& y) {
    // vector<int> emptyCells = getEmptyPositions();
+    getEmptyPositions(); // Ensure emptyCells is populated
+    if (emptyCells.empty()) return;
 
     int index = rand() % emptyCells.size();
     x = emptyCells[index] / 3;
