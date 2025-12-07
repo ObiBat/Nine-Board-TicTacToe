@@ -15,18 +15,22 @@ is lost or damaged.
 #include <iomanip>
 #include <string>
 #include <ctime>
+#include <cstring> // For strcmp
 
 using namespace std;
 
 
 #include "NBGame.h"
 
-int main() {
-    NBGame game; //What does this statement mean?
-    game.start();
+int main(int argc, char* argv[]) {
+    NBGame game;
+
+    if (argc > 1 && strcmp(argv[1], "--api") == 0) {
+        game.startAPI();
+    } else {
+        game.start();
+    }
 
     return 0;
 
 }
-
-

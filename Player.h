@@ -15,7 +15,12 @@ I hold a copy of this assignment that I can produce if the original
 is lost or damaged.
 **************************/
 #include <queue>
+#include <iostream>
+#include <vector>
+#include <ctime>
 #include "Cell.h"
+
+using namespace std;
 
 #ifndef Player_h
 #define Player_h
@@ -41,15 +46,11 @@ public:
 
     void getMove(int& x , int& y, TicTacToe& board) {
         int row, col;
-        srand(static_cast<unsigned int>(std::time(nullptr)));
+        // srand(static_cast<unsigned int>(std::time(nullptr))); // Don't seed inside getMove, it might be called too fast
         
-        row = rand() % 3 + 1;
-        col = rand() % 3 + 1;
-//        do {
-//
-//        } while (!grid[currentBoard.x][currentBoard.y].isValidMove(row - 1, col - 1));
-        x = row - 1;
-        y = col - 1;
+        // Use board logic to get random move
+        board.getaRandomMove(x, y);
+        // Logic in board returns 0-based indices already
     }
 };
 
@@ -66,7 +67,7 @@ public:
         int row, col;
         
         cin >> row >> col;
-        cout << endl;
+        // cout << endl;
 //        do {
 //            cin >> row >> col;
 //            cout << endl;
@@ -141,7 +142,7 @@ public:
     }
 
     int expansion(TicTacToe board) {
-        char gameStatus = board.gameStatus();
+        int gameStatus = board.gameStatus();
         if (gameStatus != 0) {
             if ( gameStatus == playerSymbol)
                 return  1; //score 1 if wins
